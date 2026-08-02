@@ -211,18 +211,48 @@
 
         /* Responsividade para celular */
         @media (max-width: 768px) {
+            .container {
+                padding: 20px; /* Reduz o espaçamento geral para telas menores */
+            }
             .main-content {
                 flex-direction: column-reverse; /* Foto sobe no celular */
+                gap: 20px;
             }
             .photo-section {
                 width: 100%;
                 max-width: 300px;
                 margin: 0 auto;
             }
+            
+            /* CORREÇÃO DO CABEÇALHO LADO A LADO */
             .header {
-                flex-direction: column;
-                gap: 20px;
-                align-items: flex-start;
+                flex-direction: row; /* Força ficar um ao lado do outro */
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+            }
+            /* Ajuste de escala dos logos para não quebrar a tela no celular */
+            .fesn-lines { font-size: 22px; }
+            .fesn-text { font-size: 20px; }
+            .cie-letters { font-size: 30px; }
+            .cie-text { font-size: 8px; }
+
+            .titles h1 {
+                font-size: 16px; /* Diminui os títulos principais */
+            }
+            
+            .data-row {
+                flex-direction: column; /* Coloca os dados um embaixo do outro no celular */
+                gap: 2px;
+                margin-bottom: 15px;
+            }
+            .data-label {
+                width: 100%;
+                color: #666;
+                font-size: 11px;
+            }
+            .data-value {
+                font-size: 14px;
             }
         }
     </style>
