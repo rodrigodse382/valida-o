@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validação e Verificação - DNE</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: #111;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Logos do Cabeçalho */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .fesn-logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fesn-lines {
+            color: #f6a911;
+            font-size: 32px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -2px;
+        }
+        .fesn-text {
+            color: #1c2b5e;
+            font-size: 28px;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .cie-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1cb5b8;
+        }
+        .cie-letters {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+        .cie-text {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #0b4e8e;
+        }
+
+        /* Títulos */
+        .titles {
+            margin-bottom: 40px;
+        }
+        .titles h1 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Grid Principal: Dados e Foto */
+        .main-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .data-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .photo-section {
+            width: 250px;
+        }
+
+        .student-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Seções de Dados */
+        .data-group {
+            margin-bottom: 30px;
+        }
+
+        .data-title {
+            color: #1cb5b8;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .data-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .data-label {
+            width: 140px;
+            color: #333;
+        }
+
+        .data-value {
+            font-weight: 700;
+            color: #000;
+            flex: 1;
+        }
+
+        /* Texto Importante */
+        .disclaimer {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        /* Tabela de Links CA/EEA */
+        .links-box {
+            border: 1px solid #ddd;
+            margin-bottom: 40px;
+        }
+        .links-row {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .links-row:last-child {
+            border-bottom: none;
+        }
+        .links-row a {
+            color: #0000ee;
+            font-size: 13px;
+            text-decoration: underline;
+        }
+
+        /* Seção PEM */
+        .pem-title {
+            color: #1cb5b8;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .pem-box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            background-color: #fafafa;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #555;
+            word-break: break-all;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .decodificar-link {
+            color: #0000ee;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: underline;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        /* Rodapé Final */
+        .footer {
+            font-size: 10px;
+            color: #111;
+            font-weight: 600;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            line-height: 1.5;
+        }
+
+        /* Responsividade para celular */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column-reverse; /* Foto sobe no celular */
+            }
+            .photo-section {
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Logos -->
+        <div class="header">
+            <div class="fesn-logo">
+                <div class="fesn-lines">///</div>
+                <div class="fesn-text">FESN</div>
+            </div>
+            <div class="cie-logo">
+                <div class="cie-letters">cie</div>
+                <div class="cie-text">Carteira de<br>Identificação<br>Estudantil</div>
+            </div>
+        </div>
+
+        <!-- Títulos da Página -->
+        <div class="titles">
+            <h1>FEDERACAO DOS ESTUDANTES NACIONAL</h1>
+            <h1>DOCUMENTO NACIONAL DO ESTUDANTE</h1>
+            <h1>VALIDAÇÃO E VERIFICAÇÃO</h1>
+        </div>
+
+        <!-- Conteúdo Principal: Dados e Foto -->
+        <div class="main-content">
+            
+            <div class="data-section">
+                <!-- Dados Pessoais -->
+                <div class="data-group">
+                    <div class="data-title">DADOS PESSOAIS</div>
+                    <div class="data-row">
+                        <div class="data-label">Nome</div>
+                        <div class="data-value">ANA LUIZA OLIVEIRA SENA</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Nascimento</div>
+                        <div class="data-value">21/03/2002</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">CPF</div>
+                        <div class="data-value">155.468.336-02</div>
+                    </div>
+                </div>
+
+                <!-- Dados Estudantis -->
+                <div class="data-group">
+                    <div class="data-title">DADOS ESTUDANTIS</div>
+                    <div class="data-row">
+                        <div class="data-label">Instituição de Ensino</div>
+                        <div class="data-value">IFRS</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Grau Escolaridade</div>
+                        <div class="data-value">ED PROFISSIONAL</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Curso</div>
+                        <div class="data-value">CONFEITARIA</div>
+                    </div>
+                </div>
+
+                <!-- Dados Certificado de Atributo -->
+                <div class="data-group">
+                    <div class="data-title">DADOS CERTIFICADO DE ATRIBUTO</div>
+                    <div class="data-row">
+                        <div class="data-label">Emissora (EEA)</div>
+                        <div class="data-value">FEDERACAO DOS ESTUDANTES NACIONAL</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">CNPJ</div>
+                        <div class="data-value">02538407000100</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Validade</div>
+                        <div class="data-value">31/03/2027</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Local</div>
+                        <div class="data-value">RIO DE JANEIRO/RJ</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">Autoridade Certificadora</div>
+                        <div class="data-value">Autoridade Certificadora SERPRORFBv5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto do Estudante -->
+            <div class="photo-section">
+                <!-- Puxando a foto que você forneceu -->
+                <img src="image_0a5b99.jpg" alt="Foto da Estudante" class="student-photo">
+            </div>
+
+        </div>
+
+        <!-- Texto Disclaimer -->
+        <div class="disclaimer">
+            Importante: Os dados desta página são provenientes do cadastro do aluno vinculado ao certificado de atributo e tem a finalidade de uma consulta simples. Para efeito de comprovação e validade do Documento Nacional do Estudante - DNE, recomendamos a verificação do certificado de atributo (CA) disponível no link abaixo, fazendo uso de um aplicativo que possibilite a leitura do mesmo. É disponibilizado ainda o certificado digital público da entidade emissora de atributo (EEA), utilizado na assinatura eletrônica.
+        </div>
+
+        <!-- Box de Links para Download -->
+        <div class="links-box">
+            <div class="links-row">
+                <a href="#">Baixar certificado de atributo do estudante (CA)</a>
+            </div>
+            <div class="links-row">
+                <a href="#">Baixar certificado digital público da entidade (EEA)</a>
+            </div>
+        </div>
+
+        <!-- Seção do PEM -->
+        <div class="pem-title">CERTIFICADO DE ATRIBUTO EM FORMATO PEM</div>
+        <div class="pem-box">
+            -----BEGIN CERTIFICATE-----<br>
+            MIIE3DCCA8yCAQEwgdiHgdWkgdiwqc8xCzAJBgNVBAYTAkJSMRMwEQYDVQQKEwpJ<br>
+            RkRTMREwDwYDVQQLEwhDQU1QVVMxGTAXBgNVBAMTEEFuYSBMdWl6YSBPbGl2ZWly<br>
+            YSBTZW5hMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuW9x7zZ5ZqG2<br>
+            xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8<br>
+            XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ<br>
+            9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8Xy<br>
+            Y5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j<br>
+            8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5<br>
+            ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y<br>
+            5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5Zq<br>
+            G2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5Kz8XyY5ZqG2xQ9j8Y5K<br>
+            mpozc5TL8WmBk3<br>
+            -----END CERTIFICATE-----
+        </div>
+
+        <a href="#" class="decodificar-link">DECODIFICAR O CERTIFICADO PEM</a>
+
+        <!-- Rodapé Desenvolvedores -->
+        <div class="footer">
+            DESENVOLVEDORES: O CERTIFICADO DE ATRIBUTO (CA) DISPONIBILIZADO POR ESTA CONSULTA PODE SER OBTIDO ATRAVÉS DE UMA CONSULTA HTTPS/GET A PARTIR DA URL DESTA PÁGINA.
+        </div>
+
+    </div>
+
+</body>
+</html>
